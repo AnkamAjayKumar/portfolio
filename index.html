@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="midnight">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="utf-8">
@@ -13,23 +13,6 @@
     rel="stylesheet">
   <style>
     :root,
-    [data-theme="midnight"] {
-      --bg: #0a0e27;
-      --alt: #0e1333;
-      --card: #10163a;
-      --ink: #e9edff;
-      --muted: #a0a9d6;
-      --line: #222a5c;
-      --accent: #6c8cff;
-      --accent2: #a78bfa;
-      --accent-ink: #0a0e27;
-      --accent-soft: #18204a;
-      --frame: #05071a;
-      --grad: linear-gradient(135deg, #6c8cff, #a78bfa);
-      --glow: 0 0 60px rgba(108, 140, 255, .28);
-      --font: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
-    }
-
     [data-theme="light"] {
       --bg: #f7f8fc;
       --alt: #eceff7;
@@ -45,8 +28,8 @@
       --grad: linear-gradient(135deg, #1e3a8a, #4338ca);
       --glow: 0 10px 40px rgba(30, 58, 138, .18);
     }
-
-    [data-theme="onyx"] {
+    
+    [data-theme="midnight"] {
       --bg: #000000;
       --alt: #0a0a0c;
       --card: #0e0f12;
@@ -956,9 +939,8 @@
       </nav>
       <div class="themes">
         <select id="theme" aria-label="Theme">
-          <option value="midnight">Midnight</option>
           <option value="light">Light</option>
-          <option value="onyx">Onyx</option>
+          <option value="midnight">Midnight</option>
         </select>
       </div>
       <a class="hire" href="#contact">Hire Me</a>
@@ -1234,7 +1216,7 @@
     const themeSel = $("theme");
     let saved = null; try {saved = localStorage.getItem("theme");} catch (e) { }
     const setTheme = t => {document.documentElement.setAttribute("data-theme", t); themeSel.value = t; try {localStorage.setItem("theme", t);} catch (e) { } };
-    setTheme(["midnight", "light", "onyx"].includes(saved) ? saved : "light");
+    setTheme(["light", "midnight"].includes(saved) ? saved : "light");
     themeSel.addEventListener("change", e => setTheme(e.target.value));
 
     const initials = me.name.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();

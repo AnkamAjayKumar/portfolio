@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajay Kumar – Senior Flutter Developer</title>
+  <meta name="description"
+    content="Portfolio of Ajay Kumar, a Senior Flutter Developer and Team Lead with 7+ years in mobile app development and 12+ years of total work experience.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root,
+    [data-theme="midnight"] {
+      --bg: #0a0e27;
+      --alt: #0e1333;
+      --card: #10163a;
+      --ink: #e9edff;
+      --muted: #a0a9d6;
+      --line: #222a5c;
+      --accent: #6c8cff;
+      --accent2: #a78bfa;
+      --accent-ink: #0a0e27;
+      --accent-soft: #18204a;
+      --frame: #05071a;
+      --grad: linear-gradient(135deg, #6c8cff, #a78bfa);
+      --glow: 0 0 60px rgba(108, 140, 255, .28);
+      --font: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #f7f8fc;
+      --alt: #eceff7;
+      --card: #ffffff;
+      --ink: #14192e;
+      --muted: #586080;
+      --line: #d9deec;
+      --accent: #1e3a8a;
+      --accent2: #4338ca;
+      --accent-ink: #ffffff;
+      --accent-soft: #e6ebf7;
+      --frame: #1b1d23;
+      --grad: linear-gradient(135deg, #1e3a8a, #4338ca);
+      --glow: 0 10px 40px rgba(30, 58, 138, .18);
+    }
+
+    [data-theme="onyx"] {
+      --bg: #000000;
+      --alt: #0a0a0c;
+      --card: #0e0f12;
+      --ink: #f2f3f7;
+      --muted: #9a9eab;
+      --line: #23252d;
+      --accent: #8fa8f0;
+      --accent2: #c4b5fd;
+      --accent-ink: #000000;
+      --accent-soft: #151a2c;
+      --frame: #1a1b20;
+      --grad: linear-gradient(135deg, #8fa8f0, #c4b5fd);
+      --glow: 0 0 50px rgba(143, 168, 240, .2);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 1rem/1.7 var(--font)
+    }
+
+    a {
+      color: inherit
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px
+    }
+
+    .wrap {
+      max-width: 70rem;
+      margin: 0 auto;
+      padding: 0 0.5rem
+    }
+
+    /* nav */
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .bar .wrap {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      height: 4.2rem
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-decoration: none
+    }
+
+    .mark {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 9px;
+      background: var(--grad);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      font-weight: 800
+    }
+
+    .bar nav {
+      display: flex;
+      gap: 1.5rem;
+      margin-left: auto
+    }
+
+    .bar nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: .92rem
+    }
+
+    .bar nav a:hover {
+      color: var(--ink)
+    }
+
+    .themes select {
+      appearance: none;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .45rem .8rem;
+      font: 600 .85rem var(--font);
+      cursor: pointer
+    }
+
+    .hire {
+      background: var(--grad);
+      color: var(--accent-ink);
+      padding: .55rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: .92rem;
+      text-decoration: none
+    }
+
+    .btn {
+      display: inline-block;
+      padding: .85rem 1.6rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      background: var(--card)
+    }
+
+    .btn.primary {
+      background: var(--grad);
+      color: var(--accent-ink);
+      border-color: transparent
+    }
+
+    .btn:hover {
+      border-color: var(--accent)
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem
+    }
+
+    /* hero */
+    .hero {
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      background: radial-gradient(55rem 28rem at 90% -5%, var(--accent-soft), transparent 65%), var(--bg)
+    }
+
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 2.5rem 3rem;
+      align-items: center;
+      padding-top: 4.5rem;
+      padding-bottom: 4rem
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .35rem .95rem;
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 99px;
+      font-weight: 600;
+      font-size: .85rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem
+    }
+
+    .badge i {
+      display: block;
+      width: .55rem;
+      height: .55rem;
+      border-radius: 50%;
+      background: #34d399
+    }
+
+    .hero h1 {
+      font-weight: 800;
+      font-size: clamp(2.4rem, 5.6vw, 4.1rem);
+      line-height: 1.07;
+      letter-spacing: -.035em;
+      margin: 0 0 1.3rem
+    }
+
+    .grad {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 36rem;
+      margin: 0 0 1rem
+    }
+
+    .hero p b {
+      color: var(--ink)
+    }
+
+    .hero .btns {
+      margin-top: 1.8rem
+    }
+
+    .socials {
+      display: flex;
+      gap: .6rem;
+      margin: 1.8rem 0 0;
+      padding: 0;
+      list-style: none
+    }
+
+    .socials a {
+      display: flex;
+      width: 2.6rem;
+      height: 2.6rem;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--muted)
+    }
+
+    .socials a:hover {
+      color: var(--accent);
+      border-color: var(--accent)
+    }
+
+    .socials svg {
+      width: 1.15rem;
+      height: 1.15rem;
+      fill: currentColor
+    }
+
+    .portrait {
+      justify-self: center;
+      width: min(21rem, 72vw)
+    }
+
+    .ring {
+      border-radius: 50%;
+      padding: 5px;
+      background: var(--grad);
+      box-shadow: var(--glow)
+    }
+
+    .pic {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 5rem;
+      color: var(--accent)
+    }
+
+    .pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .facts {
+      grid-column: 1/-1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none
+    }
+
+    .facts li {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.3rem
+    }
+
+    .facts b {
+      display: block;
+      font-weight: 800;
+      font-size: 1.8rem;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .facts span {
+      color: var(--muted);
+      font-size: .88rem
+    }
+
+    .tabbar {
+      display: none
+    }
+
+    @media (max-width:860px) {
+
+      .bar nav,
+      .hire {
+        display: none
+      }
+
+      .themes {
+        margin-left: auto
+      }
+
+      .hero .wrap {
+        grid-template-columns: 1fr;
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem
+      }
+
+      .portrait {
+        order: -1;
+        width: 11rem;
+        justify-self: start
+      }
+
+      .pic {
+        font-size: 3rem
+      }
+
+      body {
+        padding-bottom: 4.5rem
+      }
+
+      .tabbar {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 6;
+        justify-content: space-around;
+        background: var(--bg);
+        border-top: 1px solid var(--line);
+        padding: .55rem .5rem calc(.55rem + env(safe-area-inset-bottom, 0px))
+      }
+
+      .tabbar a {
+        text-decoration: none;
+        color: var(--muted);
+        font-weight: 600;
+        font-size: .8rem;
+        padding: .2rem .6rem
+      }
+
+      .tabbar a:hover {
+        color: var(--accent)
+      }
+    }
+
+    /* phones */
+    .phones {
+      position: relative;
+      height: 30rem;
+      display: flex;
+      justify-content: center
+    }
+
+    .phone {
+      position: relative;
+      width: 14rem;
+      aspect-ratio: 9/19;
+      border: .7rem solid var(--frame);
+      border-radius: 2.3rem;
+      background: var(--bg);
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, .18)
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      top: .45rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4rem;
+      height: .9rem;
+      background: var(--frame);
+      border-radius: 1rem;
+      z-index: 2
+    }
+
+    .phone img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    .phones .phone {
+      position: absolute
+    }
+
+    .phones .p1 {
+      left: 50%;
+      top: 0;
+      transform: translateX(-95%) rotate(-4deg)
+    }
+
+    .phones .p2 {
+      left: 50%;
+      top: 2.5rem;
+      transform: translateX(-5%) rotate(4deg)
+    }
+
+    .ui {
+      height: 100%;
+      padding: 2.2rem .9rem .9rem;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem
+    }
+
+    .ui i {
+      display: block;
+      border-radius: .6rem;
+      background: var(--alt)
+    }
+
+    .ui .top {
+      height: 2.6rem;
+      background: var(--accent)
+    }
+
+    .ui .big {
+      height: 5.5rem;
+      background: var(--accent-soft)
+    }
+
+    .ui .row {
+      height: 2.2rem
+    }
+
+    .ui .row.s {
+      width: 70%
+    }
+
+    /* sections */
+    section {
+      padding: 4.5rem 0
+    }
+
+    section.alt {
+      background: var(--alt);
+      border-block: 1px solid var(--line)
+    }
+
+    h2 {
+      font-weight: 800;
+      font-size: 2rem;
+      line-height: 1.2;
+      letter-spacing: -.025em;
+      margin: 0 0 .5rem
+    }
+
+    .sub {
+      color: var(--muted);
+      margin: 0 0 2.5rem;
+      max-width: 44rem
+    }
+
+    .head {
+      margin-bottom: 2.5rem
+    }
+
+    .head h2 {
+      margin: 0 0 .5rem
+    }
+
+    .head .sub {
+      margin: 0
+    }
+
+    /* about */
+    .about .wrap {
+      display: grid;
+      grid-template-columns: 16rem 1fr;
+      gap: 3.5rem;
+      align-items: start
+    }
+
+    .avatar {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 4rem
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .about p {
+      max-width: 44rem;
+      margin: 0 0 1rem
+    }
+
+    /* experience */
+    .job {
+      display: grid;
+      grid-template-columns: 15rem 1fr;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .job:first-of-type {
+      border-top: 0;
+      padding-top: 0
+    }
+
+    .company {
+      font-weight: 800;
+      font-size: 1.1rem;
+      line-height: 1.4;
+      margin: 0
+    }
+
+    .role-item {
+      margin-bottom: 1.8rem
+    }
+
+    .role-item:last-child {
+      margin-bottom: 0
+    }
+
+    .role-item h4 {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0
+    }
+
+    .when {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: .9rem;
+      margin: .1rem 0 .6rem
+    }
+
+    .role-item ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      max-width: 44rem
+    }
+
+    .role-item li {
+      margin-bottom: .35rem;
+      color: var(--muted)
+    }
+
+    .edu {
+      display: grid;
+      grid-template-columns: 15rem 1fr;
+      gap: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line)
+    }
+
+    .edu h4 {
+      margin: 0;
+      font-weight: 700
+    }
+
+    .edu p {
+      margin: 0;
+      color: var(--muted)
+    }
+
+    /* apps */
+    /* apps */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem
+    }
+
+    @media (max-width:1000px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media (max-width:640px) {
+      .grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color .2s, box-shadow .2s
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--glow)
+    }
+
+    .shots {
+      display: flex;
+      gap: .8rem;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--alt);
+      margin-bottom: 1.3rem
+    }
+
+    .shots img {
+      display: block;
+      min-width: 0
+    }
+
+    .shots.wide {
+      flex-direction: column;
+      gap: 0
+    }
+
+    .shots.wide img {
+      width: 100%;
+      height: 18rem;
+      object-fit: cover;
+    }
+
+    .shots.tall {
+      height: 18rem;
+      justify-content: center;
+      padding: 0.8rem
+    }
+
+    .shots.tall img {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 12px
+    }
+
+    .shots.empty {
+      height: 14rem;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: .9rem
+    }
+
+    .card .body {
+      padding: 0 .6rem .6rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1
+    }
+
+    .card h3 {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -.01em;
+      margin: 0 0 .5rem
+    }
+
+    .card p {
+      color: var(--muted);
+      margin: 0 0 1.2rem;
+      font-size: .98rem
+    }
+
+    .card h4 {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 .6rem
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin: 0 0 1.3rem;
+      padding: 0;
+      list-style: none
+    }
+
+    .pills li {
+      padding: .2rem .85rem;
+      border-radius: 99px;
+      font-size: .88rem;
+      font-weight: 600
+    }
+
+    .pills.tech li {
+      background: var(--accent-soft);
+      color: var(--accent)
+    }
+
+    .pills.feat li {
+      background: color-mix(in srgb, #22c55e 14%, transparent);
+      color: #15803d
+    }
+
+    :root:not([data-theme="light"]) .pills.feat li {
+      color: #4ade80
+    }
+
+    .links {
+      margin-top: auto;
+      display: flex;
+      gap: 1.3rem;
+      flex-wrap: wrap
+    }
+
+    .links a {
+      font-weight: 700;
+      color: var(--accent)
+    }
+
+    @media (max-width:860px) {
+      .shots.tall {
+        height: 22rem
+      }
+    }
+
+    /* skills */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+      gap: 1.5rem
+    }
+
+    .skill {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: border-color .2s, box-shadow .2s
+    }
+
+    .skill:hover,
+    .skill:focus-within {
+      border-color: var(--accent);
+      box-shadow: var(--glow)
+    }
+
+    .skill .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.6rem
+    }
+
+    .skill .icon {
+      width: 3.4rem;
+      height: 3.4rem;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center
+    }
+
+    .skill .icon svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .skill .count {
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .16em;
+      color: var(--muted);
+      opacity: .8
+    }
+
+    .skill h3 {
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: -.02em;
+      margin: 0 0 1.2rem
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin: 0;
+      padding: 0;
+      list-style: none
+    }
+
+    .chips li {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: .45rem 1rem;
+      color: var(--muted);
+      font-size: .95rem
+    }
+
+    .chips li.hot {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    /* contact */
+    .contact {
+      text-align: center
+    }
+
+    .contact p {
+      color: var(--muted);
+      max-width: 32rem;
+      margin: 0 auto 2rem
+    }
+
+    .contact .btns {
+      justify-content: center
+    }
+
+    footer {
+      padding: 1.8rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+      border-top: 1px solid var(--line)
+    }
+
+    @media (max-width:860px) {
+      .about .wrap {
+        grid-template-columns: 1fr;
+        gap: 1.5rem
+      }
+
+      .avatar {
+        width: 8rem;
+        font-size: 2.6rem
+      }
+
+      .job,
+      .edu {
+        grid-template-columns: 1fr;
+        gap: .6rem
+      }
+
+      section {
+        padding: 3.2rem 0
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="mark" id="mark"></span><span id="logo"></span></a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#apps">Portfolio</a>
+      </nav>
+      <div class="themes">
+        <select id="theme" aria-label="Theme">
+          <option value="midnight">Midnight</option>
+          <option value="light">Light</option>
+          <option value="onyx">Onyx</option>
+        </select>
+      </div>
+      <a class="hire" href="#contact">Hire Me</a>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="Quick navigation">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Jobs</a><a href="#apps">Portfolio</a><a
+      href="#contact">Hire</a>
+  </nav>
+
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <span class="badge"><i></i><span id="badge"></span></span>
+          <h1 id="headline"></h1>
+          <p id="introA"></p>
+          <p id="introB"></p>
+          <div class="btns" id="heroBtns"></div>
+          <ul class="socials" id="socials"></ul>
+        </div>
+        <div class="portrait">
+          <div class="ring">
+            <div class="pic" id="heroPic"></div>
+          </div>
+        </div>
+        <ul class="facts" id="facts"></ul>
+      </div>
+    </div>
+
+    <section id="about" class="about">
+      <div class="wrap">
+        <div class="avatar" id="photo"></div>
+        <div>
+          <h2>About</h2>
+          <div id="aboutText" style="margin-top:1.2rem"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="alt">
+      <div class="wrap">
+        <div class="head">
+          <h2>My Skills</h2>
+          <p class="sub">Technologies and tools I work with.</p>
+        </div>
+        <div class="skills" id="skillList"></div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="head">
+          <h2>Experience</h2>
+        </div>
+        <div id="expList"></div>
+        <div class="edu" id="eduList"></div>
+      </div>
+    </section>
+
+    <section id="apps" class="alt">
+      <div class="wrap">
+        <div class="head">
+          <h2>Portfolio</h2>
+          <p class="sub" id="projectSub"></p>
+        </div>
+        <div class="grid" id="projectList"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>Let's work together</h2>
+        <p id="contactText"></p>
+        <div class="btns" id="contactBtns"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script>
+    /* ============================================================
+       EDIT THIS BLOCK ONLY. Items marked CHANGE ME need your info.
+       ============================================================ */
+    const me = {
+      name: "Ankam Ajay Kumar",
+      role: "Senior Flutter Developer & Team Lead",
+      headline: "I build high-performance *mobile apps* with Flutter.",
+      badge: "Available for Senior and Lead roles",
+      intro: "I turn business requirements into polished Flutter apps for Android and iOS, and lead the teams that ship them.",
+      city: "Hyderabad, India",
+      focus: "scalable Flutter applications, clean architecture, REST API and Firebase integrations, native Android and iOS development, performance optimization, and end-to-end mobile app delivery",
+      photo: "images/ajay.jpg",                            // your photo
+      email: "ajay.ankam502@example.com",                            // CHANGE ME
+      linkedin: "https://www.linkedin.com/in/ajay-kumar-ankam-8a0a1119b", // CHANGE ME
+      resume: "Ajay_Kumar_Resume.pdf",                                // put your resume.pdf next to this file
+
+      facts: [
+        ["7+", "years in mobile app development"],
+        ["4+", "years in US healthcare process"],
+        ["12+", "years of total work experience"],
+      ],
+
+      about: [
+        "I'm a Senior Flutter Developer and Team Lead with over 7+ years of experience in mobile development using Flutter, Dart, Swift, Android and iOS. I have published apps on the Google Play Store and the Apple App Store.",
+        "Day to day, I work with clients to turn business requirements into technical plans, guide and mentor developers, review code, and make sure projects ship on time. I'm comfortable across the full app lifecycle: UI, REST API and Firebase integration, performance, testing and store deployment.",
+        "Before moving into software, I spent over 4 years in US healthcare process operations, which brings my total work experience to 12+ years. That background built my attention to accuracy and quality, and it shows in how I test and review my work."
+      ],
+
+      experience: [
+        {
+          company: "Srijay Software Solutions Pvt Ltd",
+          roles: [
+            {
+              title: "Team Lead, Mobile Application Development", when: "April 2025 – Present", points: [
+                "Develop and Lead Flutter development of Android and iOS apps and plan technical delivery with clients.",
+                "Mentor developers, run code reviews and resolve complex technical issues.",
+                "Integrate REST APIs, Firebase and third-party SDKs and support Java/Spring Boot debugging when needed.",
+                "Own store releases, performance optimization and production issue resolution."
+              ]
+            },
+            {
+              title: "Senior Software Engineer, Mobile Application Development", when: "April 2022 – March 2025", points: [
+                "Built cross-platform Flutter apps with REST APIs, Firebase, third-party SDKs and payment gateways.",
+                "Worked directly with clients on requirements and published apps to Google Play and the App Store.",
+                "Delivered 8+ mobile apps across Android and iOS."
+              ]
+            }
+          ]
+        },
+        {
+          company: "Eightfolds Software Technologies Pvt Ltd",
+          roles: [
+            {
+              title: "Software Engineer, Mobile Application Development", when: "Feb 2020 – March 2022", points: [
+                "Started in native iOS with Swift and Xcode, then moved to Flutter.",
+                "Built and maintained Flutter apps for Android and iOS, integrating APIs and delivering features."
+              ]
+            }
+          ]
+        },
+        {
+          company: "BRN Infotech Pvt Ltd",
+          roles: [
+            {
+              title: "iOS Developer – Mobile Application Development", when: "July 2019 – Jan 2020", points: [
+                "Completed hands-on training in native iOS application development using Swift and Xcode.",
+                "Learned iOS application fundamentals, UI development, API integration, debugging, and application lifecycle.",
+                "Developed sample iOS applications to gain practical experience in mobile app development."
+              ]
+            }
+          ]
+        }
+      ],
+
+      earlier: {label: "Earlier career", text: "4+ years in US healthcare process operations (Infinx Services Pvt Ltd, 2015 – 2019), before moving into software."},
+
+      education: {degree: "B.Tech, Computer Science", years: "2009 – 2013", school: "Indur Institute of Engineering & Technology"},
+
+      /* Add your real apps here. Delete a link if you don't have it. */
+      projectsIntro: "A selection of the apps I've developed and published on the Google Play Store and the App Store. Features I've implemented include authentication, push notifications, payments, location services and API integrations.",
+      projects: [
+        {
+          title: "CBM Home",
+          description: "Customer app for booking home maintenance and repair services with transparent pricing, built for a Singapore services company.",
+          tech: ["Flutter", "Dart", "REST API", "MySQL", "AWS", "Firebase"],
+          features: ["Service Booking", "Order Tracking", "Real-time Chat", "Membership Management", "User Authentication", "Payment Integration", "Push Notifications"],
+          images: ["images/cbm.jpg"],
+          links: [["App Store", "https://apps.apple.com/us/app/cbm-home/id1604385434"],
+          ["Google Play", "https://play.google.com/store/apps/details?id=com.cbm.customer"]]
+        },
+        {
+          title: "CBM Home Operator",
+          description: "A mobile application designed for service operators to manage and coordinate customer bookings for home maintenance and repair services. It helps streamline daily operations and improve service management.",
+          tech: ["Flutter", "Dart", "REST API", "MySQL", "AWS", "Firebase"],
+          features: ["User Authentication", "Booking Management", "Job Scheduling", "Service Visit Tracking", "Booking Notifications", "Customer Chat", "Job Status Management"],
+          images: ["images/cbm_operator.jpg"],
+          links: [["App Store", "https://apps.apple.com/us/app/cbm-home-operator/id1605738826"],
+          ["Google Play", "https://play.google.com/store/apps/details?id=com.cbm.operator&hl=en_IN"]]
+        },
+        {
+          title: "EduSign Academy",
+          description: "App designed for deaf students to access interactive education through Indian Sign Language (ISL). Offers matriculation and bachelor-level courses, along with free learning programmes in basic communication, life skills, and computer education. Includes quizzes and one-on-one discussion sessions with trained deaf instructors to support accessible and inclusive learning.",
+          tech: ["Flutter", "Dart", "REST API", "MySQL", "AWS"],
+          features: ["User Authentication", "Google Sign-In", "Apple Sign-In", "Course Enrollment", "Course Progress Tracking", "Video Playback", "Quiz Submission", "Learning History"],
+          images: ["images/edusign.jpg"],
+          links: [["App Store", "https://apps.apple.com/in/app/edusign-academy/id1670831570"],
+          ["Google Play", "https://play.google.com/store/apps/details?id=in.edusign.elearning&hl=en_IN"]]
+        },
+        {
+          title: "DEF-ISL",
+          description: "The DEF-ISL app makes learning sign language easy, accessible and interesting. Packed with 50,000+ easy-to-understand signs and phrases. With built-in videos and illustrations, this easy to navigate app can be used by children and adults alike who are deaf or partially deaf or simply have an interest in furthering their knowledge of Indian Sign Language.",
+          tech: ["Flutter", "Dart", "REST API", "MySQL", "AWS"],
+          features: ["Email OTP Authentication", "Video Playback", "Search Functionality", "Category-Based Navigation", "Bookmark / Favourite Signs"],
+          images: ["images/def_isl.jpg"],
+          links: [["App Store", "https://apps.apple.com/in/app/def-isl/id6447841373"],
+          ["Google Play", "https://play.google.com/store/apps/details?id=in.eightfolds.deafenabled&hl=en_IN"]]
+        },
+        {
+          title: "Vivekam",
+          description: "App designed to provide investment advisory services across stocks, mutual funds, portfolios, and fixed-income products. Helps investors analyse stock fundamentals, evaluate fair values, monitor portfolio performance, and execute investments through integrated stockbroker accounts.",
+          tech: ["Flutter", "Dart", "REST API", "MySQL", "AWS", "Firebase", "eSIGN"],
+          features: ["User Authentication", "Payment Integration", "Push Notifications", "Stock Fundamentals Analysis", "Mutual Fund Management", "Stock Valuation & Fair Price Tracking", "Portfolio Performance Tracking", "Interactive Charts & Graphs", "Fixed Income Investment", "Investment Advisory Services"],
+          images: ["images/vivekam.jpg"],
+          links: [["App Store", "https://apps.apple.com/in/app/vivekam/id6476664308"],
+          ["Google Play", "https://play.google.com/store/apps/details?id=com.vivekam.app&hl=en_IN"]]
+        },
+        {
+          title: "ICON By Amatya",
+          description: "App designed to provide investors and stakeholders with real-time insights into portfolio companies and investment opportunities. Helps users evaluate company performance, track investment details, explore live deals, and make informed, value-driven investment decisions.",
+          tech: ["Flutter", "Dart", "REST API", "MySQL", "AWS", "Firebase"],
+          features: ["User Authentication", "Investment Opportunities", "Live & Upcoming Deals", "Portfolio Company Insights", "Investment Details & Valuation", "Deal Filtering & Search", "Investment Applications", "Push Notifications"],
+          images: ["images/amatya.jpg"],
+          links: [["App Store", "https://apps.apple.com/in/app/icon-by-amatya/id6444717674"],
+          ["Google Play", "https://play.google.com/store/apps/details?id=in.sjsolutions.amatya.v1&hl=en_IN"]]
+        },
+        {
+          title: "SJ Aircon Services (ACS)",
+          description: "App designed for air conditioning service businesses to streamline field operations and manage service teams efficiently. Enables technicians and field staff to handle assigned jobs, coordinate service activities, and manage daily tasks through a centralized mobile platform.",
+          tech: ["Flutter", "Dart", "REST API", "MySQL", "AWS", "Firebase"],
+          features: ["Mobile OTP Authentication", "Job Assignment Management", "Service Request Management", "Job Status Updates", "Customer Details Management", "Service Scheduling", "Work Order Management", "Push Notifications"],
+          images: ["images/sj_acs.jpg"],
+          links: [["App Store", "https://apps.apple.com/in/app/sj-aircon-services-acs/id6472700501"],
+          ["Google Play", "https://play.google.com/store/apps/details?id=in.sjsolutions.workforce&hl=en_IN"]]
+        },
+      ],
+
+      /* Put a * before a skill to highlight it as a core skill. icon: code, layers, server, cloud, tools, rocket, users, pin, card, plug */
+      skills: [
+        {title: "Languages", icon: "code", items: ["Dart", "Java", "Swift"]},
+        {title: "Frameworks & Architecture", icon: "layers", items: ["Flutter", "Clean Architecture", "MVVM", "Spring Boot"]},
+        {title: "Tools", icon: "tools", items: ["Android Studio", "Xcode", "VS Code", "IntelliJ IDEA", "Git", "Bitbucket"]},
+        {title: "Third-Party SDKs", icon: "plug", items: ["Third-party SDK integration", "Firebase Cloud Messaging", "Google Sign-In"]},
+        {title: "Payment Integrations", icon: "card", items: ["Razorpay", "Stripe", "2C2P", "Mastercard", "PayNow"]},
+        {title: "Cloud", icon: "cloud", items: ["AWS Lambda", "Amazon EventBridge", "Amazon S3"]},
+        {title: "Maps & Location", icon: "pin", items: ["Google Maps integration", "Location services"]},
+        {title: "Deployment", icon: "rocket", items: ["Google Play Store", "Apple App Store"]},
+        {title: "Professional", icon: "users", items: ["Team leadership", "Client coordination", "Requirement analysis", "Debugging & bug fixing"]}
+      ]
+    };
+    /* ============================================================ */
+
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+    const tags = a => `<ul class="tags">${a.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+    const screen = (src, alt) => src
+      ? `<img src="${esc(src)}" alt="${esc(alt)}">`
+      : `<div class="ui"><i class="top"></i><i class="big"></i><i class="row"></i><i class="row"></i><i class="row s"></i></div>`;
+
+    document.title = `${me.name} – ${me.role}`;
+    $("logo").textContent = me.name;
+    $("mark").textContent = me.name.trim()[0].toUpperCase();
+    $("badge").textContent = me.badge;
+    $("headline").innerHTML = esc(me.headline).replace(/\*(.+?)\*/g, '<span class="grad">$1</span>');
+    $("introA").innerHTML = `I am <b>${esc(me.name)}</b>. ${esc(me.intro)}`;
+    $("introB").innerHTML = `${esc(me.role)} based in <b>${esc(me.city)}</b>, specializing in ${esc(me.focus)}.`;
+
+    $("heroBtns").innerHTML =
+      `<a class="btn primary" href="#apps">View My Work</a>
+   <a class="btn" href="#contact">Get In Touch</a>
+   <a class="btn" href="${esc(me.resume)}" download>Download Resume</a>`;
+
+    const icons = {
+      LinkedIn: "M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z",
+      Email: "M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2.2.5L12 12.2 19.8 6H4.2ZM20 8.3l-7.4 5.9a1 1 0 0 1-1.2 0L4 8.3V18h16V8.3Z"
+    };
+    $("socials").innerHTML = [["LinkedIn", me.linkedin], ["Email", "mailto:" + me.email]]
+      .map(([n, u]) => `<li><a href="${esc(u)}" aria-label="${n}" ${n === "Email" ? "" : 'target="_blank" rel="noopener"'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[n]}"/></svg></a></li>`).join("");
+    $("facts").innerHTML = me.facts.map(f => `<li><b>${esc(f[0])}</b><span>${esc(f[1])}</span></li>`).join("");
+
+    const themeSel = $("theme");
+    let saved = null; try {saved = localStorage.getItem("theme");} catch (e) { }
+    const setTheme = t => {document.documentElement.setAttribute("data-theme", t); themeSel.value = t; try {localStorage.setItem("theme", t);} catch (e) { } };
+    setTheme(["midnight", "light", "onyx"].includes(saved) ? saved : "midnight");
+    themeSel.addEventListener("change", e => setTheme(e.target.value));
+
+    const initials = me.name.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+    $("photo").innerHTML = me.photo ? `<img src="${esc(me.photo)}" alt="Photo of ${esc(me.name)}">` : esc(initials);
+    $("heroPic").innerHTML = me.photo ? `<img src="${esc(me.photo)}" alt="Photo of ${esc(me.name)}">` : esc(initials);
+    $("aboutText").innerHTML = me.about.map(p => `<p>${esc(p)}</p>`).join("");
+
+    $("expList").innerHTML = me.experience.map(c => `
+  <div class="job">
+    <h3 class="company">${esc(c.company)}</h3>
+    <div>${c.roles.map(r => `
+      <div class="role-item">
+        <h4>${esc(r.title)}</h4>
+        <div class="when">${esc(r.when)}</div>
+        <ul>${r.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+      </div>`).join("")}</div>
+  </div>`).join("") + `
+  <div class="job">
+    <h3 class="company">${esc(me.earlier.label)}</h3>
+    <div><p style="margin:0;color:var(--muted)">${esc(me.earlier.text)}</p></div>
+  </div>`;
+    $("eduList").innerHTML = `<h3 class="company">Education</h3><div><h4>${esc(me.education.degree)}</h4><div class="when">${esc(me.education.years)}</div><p>${esc(me.education.school)}</p></div>`;
+
+    $("projectSub").textContent = me.projectsIntro;
+    const shotsOf = p => p.images || (p.image ? [p.image] : []);
+    $("projectList").innerHTML = me.projects.map(p => {
+      const imgs = shotsOf(p).slice(0, 2);
+      const shots = imgs.length
+        ? `<div class="shots wide">${imgs.map(src => `<img src="${esc(src)}" alt="Screenshot of ${esc(p.title)}">`).join("")}</div>`
+        : `<div class="shots empty">Add app screenshot</div>`;
+      const pills = (cls, title, list) => list && list.length
+        ? `<h4>${title}</h4><ul class="pills ${cls}">${list.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
+      return `
+  <article class="card">
+    ${shots}
+    <div class="body">
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.description)}</p>
+      ${pills("tech", "Technologies", p.tech)}
+      ${pills("feat", "Key Features", p.features)}
+      <div class="links">${p.links.map(l => `<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("")}</div>
+    </div>
+  </article>`;
+    }).join("");
+
+    document.querySelectorAll("#projectList .shots:not(.empty)").forEach(box => {
+      const first = box.querySelector("img");
+      const check = () => {if (first.naturalWidth <= first.naturalHeight) {box.classList.remove("wide"); box.classList.add("tall");} };
+      first.complete ? check() : first.addEventListener("load", check);
+    });
+
+    const ico = {
+      code: "m16 18 6-6-6-6M8 6l-6 6 6 6",
+      layers: "M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5",
+      server: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
+      cloud: "M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.7 1.5A4 4 0 0 0 6.5 19h11Z",
+      tools: "M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z",
+      rocket: "M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2M12 15l-3-3a22 22 0 0 1 2-4 12 12 0 0 1 11-5c0 3-1 8-5 12a22 22 0 0 1-4 2ZM9 12H4s.5-3 2-4c1.6-1 5 0 5 0M12 15v5s3-.5 4-2c1-1.6 0-5 0-5",
+      pin: "M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+      card: "M2 6h20v12H2zM2 10h20M6 15h4",
+      plug: "M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8ZM12 18v4",
+      users: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"
+    };
+    $("skillList").innerHTML = me.skills.map(g => `
+  <div class="skill">
+    <div class="top">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ico[g.icon] || ico.code}"/></svg></span>
+    </div>
+    <h3>${esc(g.title)}</h3>
+    <ul class="chips">${g.items.map(t => t[0] === "*" ? `<li class="hot">${esc(t.slice(1))}</li>` : `<li>${esc(t)}</li>`).join("")}</ul>
+  </div>`).join("");
+
+    $("contactText").textContent = "I'm open to senior mobile development and team lead opportunities. Email is the quickest way to reach me.";
+    $("contactBtns").innerHTML =
+      `<a class="btn primary" href="mailto:${esc(me.email)}">${esc(me.email)}</a>
+   <a class="btn ghost" href="${esc(me.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`;
+    $("footer").textContent = `© ${new Date().getFullYear()} ${me.name}`;
+  </script>
+</body>
+
+</html>

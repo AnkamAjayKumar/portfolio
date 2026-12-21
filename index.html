@@ -1234,7 +1234,7 @@
     const themeSel = $("theme");
     let saved = null; try {saved = localStorage.getItem("theme");} catch (e) { }
     const setTheme = t => {document.documentElement.setAttribute("data-theme", t); themeSel.value = t; try {localStorage.setItem("theme", t);} catch (e) { } };
-    setTheme(["midnight", "light", "onyx"].includes(saved) ? saved : "midnight");
+    setTheme(["midnight", "light", "onyx"].includes(saved) ? saved : "light");
     themeSel.addEventListener("change", e => setTheme(e.target.value));
 
     const initials = me.name.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
